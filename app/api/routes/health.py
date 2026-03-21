@@ -1,6 +1,6 @@
 """Health check endpoints."""
 
-from datetime import datetime
+import datetime
 
 from fastapi import APIRouter, HTTPException
 
@@ -11,6 +11,7 @@ from app.utils.logger import get_logger
 
 logger = get_logger(__name__)
 router = APIRouter(prefix="/health", tags=["Health"])
+
 
 
 @router.get(
@@ -24,7 +25,7 @@ async def health_check() -> HealthResponse:
     logger.debug("Health check requested")
     return HealthResponse(
         status="healthy",
-        timestamp=datetime.utcnow(),
+        timestamp=datetime.datetime.utcnow(),
         version=__version__,
     )
 
