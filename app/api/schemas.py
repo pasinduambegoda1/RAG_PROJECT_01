@@ -1,6 +1,5 @@
 """Pydantic schemas for API request/response models."""
-
-from datetime import datetime
+import datetime
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -12,8 +11,8 @@ class HealthResponse(BaseModel):
     """Health check response."""
 
     status: str = Field(..., description="Service status")
-    timestamp: datetime = Field(
-        default_factory=datetime.utcnow,
+    timestamp: datetime.datetime = Field(
+        default_factory=datetime.datetime.utcnow,
         description="Response timestamp",
     )
     version: str = Field(..., description="Application version")
