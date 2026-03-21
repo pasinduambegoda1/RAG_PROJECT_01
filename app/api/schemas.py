@@ -11,8 +11,8 @@ class HealthResponse(BaseModel):
     """Health check response."""
 
     status: str = Field(..., description="Service status")
-    timestamp: datetime.datetime.datetime = Field(
-        default_factory=datetime.datetime.datetime.datetime.utcnow,
+    timestamp: datetime.datetime = Field(
+        default_factory=datetime.datetime.utcnow,
         description="Response timestamp",
     )
     version: str = Field(..., description="Application version")
